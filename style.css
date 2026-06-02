@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.game-container {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.score-display, .lives-display {
+    display: inline-block;
+    margin: 0 20px;
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.score-display span:last-child, .lives-display span:last-child {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+canvas {
+    background: #0f0f1a;
+    border: 3px solid #48dbfb;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(72, 219, 251, 0.3);
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.controls {
+    margin-bottom: 20px;
+}
+
+.controls p {
+    margin-bottom: 15px;
+    color: #a0a0a0;
+    font-size: 0.9rem;
+}
+
+button {
+    background: linear-gradient(135deg, #48dbfb 0%, #0abde3 100%);
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    margin: 0 10px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(72, 219, 251, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(72, 219, 251, 0.6);
+    background: linear-gradient(135deg, #0abde3 0%, #48dbfb 100%);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.game-over, .level-complete {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid #ff6b6b;
+    box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+    z-index: 100;
+}
+
+.game-over h2, .level-complete h2 {
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+}
+
+.game-over p, .level-complete p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.game-over span, .level-complete span {
+    color: #feca57;
+    font-weight: bold;
+}
+
+#restartButton, #nextLevelButton {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+#restartButton:hover, #nextLevelButton:hover {
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+    background: linear-gradient(135deg, #ee5a52 0%, #ff6b6b 100%);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Animation pour la balle */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    canvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .score-display, .lives-display {
+        display: block;
+        margin: 10px auto;
+        font-size: 1rem;
+    }
+}

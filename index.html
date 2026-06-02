@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brick Breaker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Brick Breaker</h1>
+            <div class="score-display">
+                <span>Score: </span>
+                <span id="score">0</span>
+            </div>
+            <div class="lives-display">
+                <span>Vies: </span>
+                <span id="lives">3</span>
+            </div>
+        </header>
+        
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div class="controls">
+            <p>Utilisez les flèches gauche/droite ou la souris pour déplacer la raquette</p>
+            <button id="startButton">Commencer le jeu</button>
+            <button id="resetButton">Réinitialiser</button>
+        </div>
+        
+        <div id="gameOver" class="game-over hidden">
+            <h2>Game Over!</h2>
+            <p>Votre score: <span id="finalScore">0</span></p>
+            <button id="restartButton">Rejouer</button>
+        </div>
+        
+        <div id="levelComplete" class="level-complete hidden">
+            <h2>Niveau terminé!</h2>
+            <p>Score: <span id="levelScore">0</span></p>
+            <button id="nextLevelButton">Niveau suivant</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
